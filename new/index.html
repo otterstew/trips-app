@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trips</title>
+<meta name="description" content="Plan a trip and carry it with you. Works without signal.">
+<meta name="theme-color" content="#f0f3f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f171b" media="(prefers-color-scheme: dark)">
+<script>
+/* Colours follow Open Brain (More → Colours), not the phone. It keeps the choice in a cookie on
+   thewishingstream.com, which every app here can read. No cookie, or "auto": follow this device. */
+(function () {
+  function apply() {
+    var m = document.cookie.match(/(?:^|;\s*)sg-colours=(light|dark)\b/), t = m ? m[1] : null, root = document.documentElement;
+    if (t) root.dataset.theme = t; else delete root.dataset.theme;
+    var metas = document.querySelectorAll('meta[name="theme-color"][media]');
+    metas.forEach(function (el) {
+      if (!el.dataset.c) el.dataset.c = el.content;
+      var pick = el;
+      if (t) metas.forEach(function (o) { if (o.media.indexOf(t) > -1) pick = o; });
+      el.content = pick.dataset.c || pick.content;
+    });
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded', apply);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) apply(); });
+})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design/family.css">
+<link rel="stylesheet" href="design/trips.css">
+</head>
+<body class="sr-body">
+<div id="app"></div>
+<nav class="sr-tabs" id="tabs" aria-label="Trip" hidden></nav>
+<button type="button" class="sr-fab" id="add" data-do="add" aria-label="Add to this trip" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="sr-scrim" id="scrim" hidden></div>
+<div class="sr-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" hidden></div>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Pass" hidden></div>
+<div class="sr-toast" id="toast" role="status" hidden></div>
+<input type="file" id="file-pass" accept="image/*" multiple hidden aria-label="Choose passes">
+<input type="file" id="file-place" accept="image/*" hidden aria-label="Choose a photo of the place">
+<input type="file" id="file-book" accept="image/*" hidden aria-label="Choose a photo of the booking">
+<script type="module" src="app.js"></script>
+</body>
+</html>
