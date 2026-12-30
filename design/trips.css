@@ -113,10 +113,13 @@ fieldset{border:0;margin:0 0 var(--s4);padding:0;min-width:0} legend{font-size:v
   .t-trip-open{padding-left:200px}
   .sr-tabs{right:auto;top:0;width:200px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:var(--s1);background:var(--side);padding:var(--s6) var(--s4)} .sr-tabs .t-only{display:flex} .sr-tab{flex-direction:row;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-sm);font-size:15px} .sr-tab[aria-current="page"]{background:var(--accent-soft)} .sr-tabs .t-only:nth-child(2){margin-bottom:var(--s5)}
   .sr-fab{right:var(--s8);bottom:var(--s8)} .sr-toast{left:232px;right:auto;bottom:var(--s8);min-width:320px}
-  .t-page{max-width:1180px;padding:0 var(--s8) var(--s10)} .t-page .t-top{padding-inline:0} .t-page>.t-in{padding-inline:0}
+  /* The right side is left clear for the plus button. */
+  .t-page{max-width:1180px;padding:0 calc(var(--s8)*2 + 56px) var(--s10) var(--s8)} .t-page .t-top{padding-inline:0} .t-page>.t-in{padding-inline:0}
   .t-page .t-panels{gap:var(--s4)} .t-page>.t-in>.t-panels.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Days differ too much in length to sit side by side: one column, in date order. */
+  .t-days .t-in{max-width:760px}
   .t-split{display:grid;grid-template-columns:minmax(330px,1fr) 1.45fr;max-width:none;padding:0} .t-split .t-pic{order:2;position:sticky;top:0;height:100vh} .t-split .t-pict{height:100vh;-webkit-mask:linear-gradient(90deg,transparent,#000 12%);mask:linear-gradient(90deg,transparent,#000 12%)} .t-split .t-in{margin:0;padding:var(--s8) var(--s4) 96px var(--s8)} .t-split .t-pic .t-b.back{display:none}
-  .t-trips{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));padding:0} .t-edit.t-page{max-width:640px}
+  .t-trips{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));padding:0} .t-edit.t-page{max-width:640px;padding-right:var(--s8)}
   .sr-sheet{padding:var(--s6)} .sr-sheet::before{display:none}
 }
 

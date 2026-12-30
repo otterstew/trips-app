@@ -1,6 +1,6 @@
 // Keeps the app on the phone. Bump SHELL when any shell file changes. The coast and towns are big and never change, so
 // they sit in a store of their own; map tiles already looked at are kept too, so a route seen at home shows without signal.
-const SHELL = "trips-shell-2.1.0", DATA = "trips-data-1", TILES = "trips-tiles", KEEP = 500;
+const SHELL = "trips-shell-2.1.1", DATA = "trips-data-1", TILES = "trips-tiles", KEEP = 500;
 const FILES = ["./", "index.html", "app.js", "lib/format.js", "lib/guard.js", "lib/trip.js", "lib/sync.js", "lib/map.js", "lib/places.js", "lib/passes.js", "design/family.css", "design/trips.css", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const BIG = ["data/land.js", "data/places.js"];
 const fresh = (u) => new Request(u, { cache: "reload" });
