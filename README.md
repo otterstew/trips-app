@@ -2,4 +2,5 @@
 
 https://trips.thewishingstream.com
 
-GENERATED: the source is trip.html in otterstew/open-brain (private), published by its publish-apps.py. Edit there, not here.
+GENERATED from otterstew/trips (private) by its publish.command. Edit there, not here.
+No trip is in here: they live in a private database behind their own key. /old/ is the page this replaced.

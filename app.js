@@ -543,7 +543,7 @@ addEventListener("beforeunload", (e) => { if (changed()) e.preventDefault(); });
 let api = null;
 function drawLock(words = "") {
   $("tabs").hidden = $("add").hidden = true;
-  app.innerHTML = `<main class="t-lock"><h1>Trips</h1><p>Enter your Trips key. After that your trips are saved on this device and open without signal.</p><form data-form="lock">${`<div class="sr-field"><label for="f-key">Key</label><input type="text" name="username" autocomplete="username" value="trips" hidden><input class="sr-input" type="password" id="f-key" name="key" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></div>`}${words ? `<p class="sr-error" role="alert">${esc(words)}</p>` : ""}<button class="sr-btn sr-btn-primary" type="submit">Open</button></form></main>`;
+  app.innerHTML = `<main class="t-lock"><h1>Trips</h1><p>Enter your Trips key. After that your trips are saved on this device and open without signal.</p><form data-form="lock">${`<div class="sr-field"><label for="f-key">Key</label><input type="text" name="username" autocomplete="username" value="trips" hidden><input class="sr-input" type="password" id="f-key" name="key" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></div>`}${words ? `<p class="sr-error" role="alert">${esc(words)}</p>` : ""}<button class="sr-btn sr-btn-primary" type="submit">Open</button></form>${setup.api ? "" : `<p class="t-state">Looking for the October trip page with its passphrase? <a href="/old/">It’s here</a>.</p>`}</main>`;
 }
 async function unlock(f) {
   const k = f.elements.key.value.trim(), b = f.querySelector("[type=submit]"); if (!k) return; b.setAttribute("aria-busy", "true");
