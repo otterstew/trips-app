@@ -503,6 +503,7 @@ const acts = {
   "trip-gone": async () => { const t = trip(); undo.push({ id: t.id, before: t, after: null }); await store_(t.id, null); closeSheet(); go("trips"); toast("Trip deleted", true); },
   photo: (b) => { filing = { key: b.dataset.key }; $("file-place").click(); }, pass: (b) => { filing = { key: b.dataset.key, label: b.dataset.label }; $("file-pass").click(); },
   "pass-close": closePass, "pass-prev": () => { at--; sure = false; drawPass(); }, "pass-next": () => { at++; sure = false; drawPass(); }, "pass-out": async () => { if (!sure) { sure = true; return drawPass(); } const p = showing[at]; await passDb.del(p.id).catch(() => {}); passes = passes.filter((x) => x.id !== p.id); closePass(); forget(p.id); fillPictures(); toast("Deleted from this device"); },
+  "show-key": (b) => { const i = $("f-key"), on = i.type === "password"; i.type = on ? "text" : "password"; b.textContent = on ? "Hide it" : "Show what I’ve entered"; b.setAttribute("aria-pressed", on); },
   lock: () => openSheet("Lock and forget?", `<p>This takes the key and your trips off this device. ${state.waiting ? "<b>Some changes haven’t been sent yet and would be lost.</b> " : ""}They stay in your private database, and saved passes stay here.</p><div class="t-foot">${btn("Lock and forget", "lock-now", "danger")}${btn("Keep it open", "close", "secondary")}</div>`), "lock-now": async () => { local.del(KEY); local.del(T_BOOK); await store.clear(); location.hash = ""; location.reload(); },
 };
 function step(b, by) { const id = b.dataset.id; draft.stops = draft.stops.map((s) => (s.id === id ? { ...s, nights: Math.max(0, Math.min(365, s.nights + by)) } : s)); draw(true); const same = app.querySelector(`[data-do="${b.dataset.do}"][data-id="${CSS.escape(id)}"]`); (same?.disabled ? app.querySelector(`[data-do="extra"][data-id="${CSS.escape(id)}"]`) : same)?.focus(); }
@@ -543,10 +544,13 @@ addEventListener("beforeunload", (e) => { if (changed()) e.preventDefault(); });
 let api = null;
 function drawLock(words = "") {
   $("tabs").hidden = $("add").hidden = true;
-  app.innerHTML = `<main class="t-lock"><h1>Trips</h1><p>Enter your Trips key. After that your trips are saved on this device and open without signal.</p><form data-form="lock">${`<div class="sr-field"><label for="f-key">Key</label><input type="text" name="username" autocomplete="username" value="trips" hidden><input class="sr-input" type="password" id="f-key" name="key" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></div>`}${words ? `<p class="sr-error" role="alert">${esc(words)}</p>` : ""}<button class="sr-btn sr-btn-primary" type="submit">Open</button></form>${setup.api ? "" : `<p class="t-state">Looking for the October trip page with its passphrase? <a href="/old/">It’s here</a>.</p>`}</main>`;
+  app.innerHTML = `<main class="t-lock"><h1>Trips</h1><p>Enter your Trips key. After that your trips are saved on this device and open without signal.</p><form data-form="lock">${`<div class="sr-field"><label for="f-key">Key</label><input type="text" name="username" autocomplete="username" value="trips" hidden><input class="sr-input" type="password" id="f-key" name="key" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button type="button" class="sr-btn sr-btn-quiet t-small" data-do="show-key" aria-pressed="false">Show what I’ve entered</button></div>`}${words ? `<p class="sr-error" role="alert">${esc(words)}</p>` : ""}<button class="sr-btn sr-btn-primary" type="submit">Open</button></form>${setup.api ? "" : `<p class="t-state">Looking for the October trip page with its passphrase? <a href="/old/">It’s here</a>.</p>`}</main>`;
 }
 async function unlock(f) {
-  const k = f.elements.key.value.trim(), b = f.querySelector("[type=submit]"); if (!k) return; b.setAttribute("aria-busy", "true");
+  const k = f.elements.key.value.replace(/\s+/g, "").toLowerCase(), b = f.querySelector("[type=submit]"); if (!k) return;
+  // Trips keys are always 48 characters, 0 to 9 and a to f. Anything else is another saved password, or part of the key.
+  if (!/^[0-9a-f]{48}$/.test(k)) return drawLock(k.length === 48 ? "That isn’t the Trips key. It only has the numbers 0 to 9 and the letters a to f." : `That isn’t the Trips key. It has 48 characters, and this has ${k.length}. Your phone may have filled in a different password.`);
+  b.setAttribute("aria-busy", "true");
   try { await makeApi(URL_, () => k)("GET", "/trips"); } catch (e) { return drawLock(e.status === 401 ? "That key didn’t open it." : e.status === 0 ? "No signal. The first time needs a connection." : "Something went wrong. Please try again."); }
   local.set(KEY, k); await start();
 }
