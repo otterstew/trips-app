@@ -539,6 +539,7 @@ document.addEventListener("keydown", (e) => {
 });
 addEventListener("hashchange", () => { const back = view === "edit" && changed() && location.hash !== hashFor(); if (back) { const to = location.hash; history.pushState(null, "", hashFor()); return leave(() => { location.hash = to; }); } route(); });
 addEventListener("beforeunload", (e) => { if (changed()) e.preventDefault(); });
+window.sgUnsaved = changed; // read by the frame script in index.html
 
 // ---------- opening ----------
 let api = null;
